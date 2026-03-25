@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advocacy Day</title>
+</head>
+
+<body>
+
+<script>
+(function () {
+
+  // ---------- STYLES ----------
+  const style = document.createElement("style");
+  style.innerHTML = `
+    body { margin:0; font-family:-apple-system, sans-serif; background:#f7f7f7; }
+
+    .wrap { padding:12px; }
+
+    .header {
+      font-size:14px;
+      color:#555;
+      margin-bottom:12px;
+    }
+
+    .session {
+      background:#fff;
+      border-radius:14px;
+      margin-bottom:10px;
+      border:1px solid #e5e5e5;
+      overflow:hidden;
+    }
+
+    .top {
+      display:flex;
+      padding:12px;
+      cursor:pointer;
+    }
+
+    .time {
+      width:120px;
+      font-size:12px;
+      color:#333;
+    }
+
+    .main { flex:1; }
+
+    .tag {
+      font-size:10px;
+      padding:3px 8px;
+      border-radius:20px;
+      margin-bottom:6px;
+      display:inline-block;
+    }
+
+    .prep { background:#eef3ff; color:#2b5cff; }
+    .adv { background:#fff3e6; color:#cc7a00; }
+    .skill { background:#e9f9ee; color:#1c7c3a; }
+    .act { background:#ffeaea; color:#c0392b; }
+    .social { background:#f3f3f3; color:#555; }
+
+    .title { font-weight:600; font-size:14px; }
+    .sub { font-size:12px; color:#666; }
+
+    .body {
+      display:none;
+      padding:10px 14px;
+      border-top:1px solid #eee;
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .session.open .body { display:block; }
+
+    .item {
+      margin-bottom:6px;
+      padding-left:10px;
+      border-left:2px solid #ddd;
+    }
+
+    .ask {
+      background:#eef3ff;
+      padding:8px;
+      border-radius:8px;
+      margin-top:8px;
+      font-size:12px;
+    }
+
+    .section-label {
+      font-size:11px;
+      text-transform:uppercase;
+      color:#888;
+      margin:10px 0 5px;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // ---------- CONTAINER ----------
+  document.body.innerHTML = `<div class="wrap">
+    <div class="header">March 26, 2026 — Tap sessions as you go.</div>
+  </div>`;
+
+  const wrap = document.querySelector(".wrap");
+
+  // ---------- DATA ----------
+  const sessions = [
+
+    {
+      time: "10:00 – 11:00 AM",
+      tag: "prep",
+      tagText: "Opening",
+      title: "Welcome & Orientation",
+      sub: "CRISP, Michael Collins, Mayor Emily Jabbo",
+      body: [
+        "CRISP = Congressional Research Institute for Social Work & Policy.",
+        "Michael Collins served as Chief of Staff to Congressman John Lewis for 21 years.",
+        "He brings an MSW from Boston College.",
+        "Theme: Your Voice Is Your Vote.",
+        "Be ready to introduce yourself: name, school, home state, why you're here."
+      ]
+    },
+
+    {
+      time: "11:00 AM – 12:00 PM",
+      tag: "prep",
+      tagText: "Orientation",
+      title: "Student Advocacy Day Kickoff",
+      sub: "CRISP Inc, Michael Collins, Mayor Emily Jabbo",
+      body: [
+        "This session sets up your entire day.",
+        "Pay attention to group assignments and visit schedules.",
+        "You'll be grouped with students from other universities.",
+        "Confirm which Congressional offices you're visiting.",
+        "Write down staffer names."
+      ]
+    },
+
+    {
+      time: "12:00 – 12:45 PM",
+      tag: "adv",
+      tagText: "Advocacy",
+      title: "Advocacy That Empowers People & Confronts Systems",
+      sub: "Ja'Bree Harris",
+      body: [
+        "Advocacy is a core social work responsibility rooted in ethics.",
+        "Charity = helping individuals.",
+        "Advocacy = changing systems.",
+        "Ask: Who does the system serve? Who is left out?",
+        "Focus on racial equity and marginalized communities."
+      ]
+    },
+
+    {
+      time: "12:45 – 1:15 PM",
+      tag: "prep",
+      tagText: "Briefing",
+      title: "Legislative Briefing",
+      sub: "Destanie Newell",
+      body: [
+        "Direct preparation for Capitol Hill visits.",
+        "Focus on DOE reclassification of social work degrees.",
+        "Write down bill numbers and policy language.",
+        "Know your policy framing before entering meetings."
+      ],
+      ask: "Will [Member] oppose DOE reclassification before July 2026?"
+    },
+
+    {
+      time: "1:15 – 1:45 PM",
+      tag: "skill",
+      tagText: "Training",
+      title: "NASW Advocacy Training",
+      sub: "National Association of Social Workers",
+      body: [
+        "NASW is the largest professional social work organization.",
+        "Meeting structure: intro → story → ask → close.",
+        "Prepare your 2-minute personal story.",
+        "Key priorities: DOE issue, Medicaid, Medicare, Social Work Compact."
+      ],
+      ask: "Name + School → Why SW → Impact → Ask"
+    },
+
+    {
+      time: "1:45 – 2:00 PM",
+      tag: "prep",
+      tagText: "Logistics",
+      title: "Transition to Capitol Hill",
+      sub: "Group departure",
+      body: [
+        "Bring ID for entry.",
+        "Stay with your assigned group.",
+        "Know building locations (Cannon, Rayburn, Dirksen, etc.).",
+        "Review your talking points."
+      ]
+    },
+
+    {
+      time: "2:00 – 5:00 PM",
+      tag: "act",
+      tagText: "Hill Visits",
+      title: "Student Legislative Visits",
+      sub: "Primary advocacy action",
+      body: [
+        "You will meet staffers — this is normal and important.",
+        "Meeting structure: intro → story → ask → listen → close.",
+        "Write down staffer names and commitments.",
+        "If challenged, stay calm and restate your ask.",
+        "Your role is to plant a seed, not debate."
+      ],
+      ask: "Will the member oppose DOE reclassification and support restoring designation?",
+
+      extra: [
+        "Breakout Sessions (2–3 PM):",
+        "• Community Schools & Coalitions — Trina Nurse",
+        "• Redistricting & Gerrymandering — Bobby Escobar",
+        "• NY 11th District — Nicole Bulanchuk",
+        "• Equity Through Systems Change — Ramon Ruiz"
+      ]
+    },
+
+    {
+      time: "5:00 – 7:00 PM",
+      tag: "social",
+      tagText: "Reception",
+      title: "CRISP Awards Reception",
+      sub: "Networking + awards",
+      body: [
+        "Major networking opportunity.",
+        "Meet professionals, researchers, elected officials.",
+        "Awards across multiple categories.",
+        "Guest of Honor: Michael Collins.",
+        "Featured speaker: Congresswoman Sylvia Garcia.",
+        "Bring business cards or exchange contacts.",
+        "Remain business professional."
+      ]
+    }
+
+  ];
+
+  // ---------- RENDER ----------
+  sessions.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "session";
+
+    el.innerHTML = `
+      <div class="top">
+        <div class="time">${s.time}</div>
+        <div class="main">
+          <div class="tag ${s.tag}">${s.tagText}</div>
+          <div class="title">${s.title}</div>
+          <div class="sub">${s.sub}</div>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="section-label">What to know</div>
+        ${s.body.map(i => `<div class="item">${i}</div>`).join("")}
+
+        ${s.extra ? `
+          <div class="section-label">Additional</div>
+          ${s.extra.map(i => `<div class="item">${i}</div>`).join("")}
+        ` : ""}
+
+        ${s.ask ? `<div class="ask"><strong>Key Ask:</strong> ${s.ask}</div>` : ""}
+      </div>
+    `;
+
+    el.onclick = () => el.classList.toggle("open");
+    wrap.appendChild(el);
+  });
+
+})();
+</script>
+
+</body>
+</html>
