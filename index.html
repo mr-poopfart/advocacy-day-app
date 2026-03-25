@@ -234,6 +234,91 @@
         "Remain business professional."
       ]
     }
+ // ---------- CONGRESS DATA ----------
+  const congress = [
+    {
+      title: "Arizona",
+      members: [
+        "Senators: Mark Kelly (D), Kyrsten Sinema (I)",
+        "Reps include: David Schweikert, Greg Stanton, Andy Biggs, Paul Gosar"
+      ]
+    },
+    {
+      title: "Colorado",
+      members: [
+        "Senators: Michael Bennet (D), John Hickenlooper (D)",
+        "Reps include: Lauren Boebert, Jason Crow"
+      ]
+    },
+    {
+      title: "DC",
+      members: [
+        "Delegate: Eleanor Holmes Norton (no vote)"
+      ]
+    },
+    {
+      title: "Maryland",
+      members: [
+        "Senators: Angela Alsobrooks (D), Chris Van Hollen (D)",
+        "Reps include: Jamie Raskin"
+      ]
+    },
+    {
+      title: "Virginia",
+      members: [
+        "Senators: Mark Warner (D), Tim Kaine (D)",
+        "Reps include: Bobby Scott, Ben Cline"
+      ]
+    }
+  ];
+
+  // ---------- RENDER SESSIONS ----------
+  sessions.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "session";
+
+    el.innerHTML = `
+      <div class="top">
+        <div class="time">${s.time}</div>
+        <div class="main">
+          <div class="title">${s.title}</div>
+          <div class="sub">${s.sub}</div>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="label">What to know</div>
+        ${s.body.map(i => `<div class="item">${i}</div>`).join("")}
+
+        ${s.ask ? `<div class="ask"><strong>Key Ask:</strong> ${s.ask}</div>` : ""}
+      </div>
+    `;
+
+    el.onclick = () => el.classList.toggle("open");
+    wrap.appendChild(el);
+  });
+
+  // ---------- CONGRESS SECTION ----------
+  const c = document.createElement("div");
+  c.className = "session open";
+
+  c.innerHTML = `
+    <div class="top">
+      <div class="main">
+        <div class="title">Congress Reference (Quick Access)</div>
+        <div class="sub">Know who you're talking to</div>
+      </div>
+    </div>
+
+    <div class="body">
+      ${congress.map(state => `
+        <div class="label">${state.title}</div>
+        <div class="grid">
+          ${state.members.map(m => `<div class="card">${m}</div>`).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `;
 
   ];
 
